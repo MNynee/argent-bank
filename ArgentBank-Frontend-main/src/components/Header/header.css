@@ -16,7 +16,15 @@
 
 .main-nav-item {
   text-decoration: none;
+  border: none;
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  background-color: transparent;
   margin-right: 0.5rem;
+}
+
+.main-nav-item i {
+  margin-right: 0.25rem;
 }
 
 .main-nav-item:hover {
