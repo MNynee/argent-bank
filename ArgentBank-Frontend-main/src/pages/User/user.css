@@ -48,6 +48,36 @@
   margin-bottom: 2rem;
 }
 
+.header .form {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2rem;
+
+}
+
+.form-inputs {
+  display: flex;
+  flex-direction: column;
+  row-gap: .75rem;
+}
+
+.form-inputs label, .form .buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+}
+
+.form-inputs label:nth-child(2) input,
+.form-inputs label:nth-child(3) input {
+  background-color: darkgrey;
+  color: #474747;
+}
+
+.buttons button {
+  width: 160px;
+}
+
 .transaction-button {
   display: block;
   width: 100%;
