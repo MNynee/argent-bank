@@ -2,7 +2,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import logo from "../../assets/argentBankLogo.webp";
 import { useDispatch, useSelector } from "react-redux";
 import { logOut } from "../../store/userSlice";
-import { getAuthState } from "../../store/selectors";
+import { getAuthState, getUsernameState } from "../../store/selectors";
 import { getUserData } from "../../api/api";
 import { useEffect, useState } from "react";
 import "./header.css";
@@ -11,6 +11,7 @@ const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const loggedIn = useSelector(getAuthState)
+  const userName = useSelector(getUsernameState)
   const [username, setUsername] = useState('')
 
   const handleLogOut = () => {
@@ -41,7 +42,7 @@ const Header = () => {
       <div>
         {loggedIn !== null ? (
           <NavLink to={'/user'} className="main-nav-item main-nav-link">
-            {username}<i className="fa-solid fa-circle-user"></i>
+            {userName || username}<i className="fa-solid fa-circle-user"></i>
           </NavLink>
         ):(null)}
         <button className="main-nav-item main-nav-link" onClick={() => {

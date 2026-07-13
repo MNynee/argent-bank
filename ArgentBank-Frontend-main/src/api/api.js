@@ -7,12 +7,19 @@ const getUserData = async (token) => {
 };
 
 const editUsername = async (username, token) => {
+
+    const userData = { userName: username } 
+    const payload = JSON.stringify(userData)
+
   try {
     if (!token) alert("Vous devez être connecté pour modifier votre username.");
     const response = await fetch("http://localhost:3001/api/v1/user/profile", {
       method: "PUT",
-      headers: { Authorization: `Bearer ${token}` },
-      body: username,
+      headers: { 
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json"
+    },
+      body: payload,
     });
 
     return await response.json();
