@@ -1,20 +1,32 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import logo from "../../assets/argentBankLogo.webp";
-import "./header.css";
 import { useDispatch, useSelector } from "react-redux";
 import { logOut } from "../../store/userSlice";
 import { getAuthState } from "../../store/selectors";
+import { getUserData } from "../../api/api";
+import { useEffect, useState } from "react";
+import "./header.css";
 
 const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const loggedIn = useSelector(getAuthState)
+  const [username, setUsername] = useState('')
 
   const handleLogOut = () => {
     dispatch(logOut())
     localStorage.removeItem('token')
-    navigate('/sign-in')
+    navigate('/')
   };
+
+  useEffect(() => {
+    async function fetchUsername() {
+      const data = await getUserData(loggedIn)
+      setUsername(data.body.userName)
+    }
+    
+    if(loggedIn) fetchUsername()
+  }, [loggedIn])
 
   return (
     <nav className="main-nav">
@@ -27,6 +39,11 @@ const Header = () => {
         <h1 className="sr-only">Argent Bank</h1>
       </NavLink>
       <div>
+        {loggedIn !== null ? (
+          <NavLink to={'/user'} className="main-nav-item main-nav-link">
+            {username}<i className="fa-solid fa-circle-user"></i>
+          </NavLink>
+        ):(null)}
         <button className="main-nav-item main-nav-link" onClick={() => {
           if (loggedIn !== null) {
             handleLogOut()
@@ -34,7 +51,7 @@ const Header = () => {
             navigate("/sign-in")
           }
         }}>
-          <i className="fa fa-user-circle"></i>
+          <i className="fa-solid fa-power-off"></i>
           {loggedIn !== null ? "Sign out" : "Sign In"}
         </button>
       </div>

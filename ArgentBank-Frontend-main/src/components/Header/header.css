@@ -21,6 +21,11 @@
   font-size: 16px;
   background-color: transparent;
   margin-right: 0.5rem;
+  cursor: pointer;
+}
+
+.main-nav-item .fa-circle-user {
+  margin-left: .25rem;
 }
 
 .main-nav-item i {

@@ -1,6 +1,22 @@
+import { useSelector } from "react-redux";
+import { getUserData } from "../../api/api";
+import { useEffect, useState } from "react";
 import './user.css'
 
 const User = () => {
+
+  const loggedIn = useSelector(getAuthState)
+  const [username, setUsername] = useState('')
+
+  useEffect(() => {
+      async function fetchUsername() {
+        const data = await getUserData(loggedIn)
+        setUsername(data.body.userName)
+      }
+      
+      if(loggedIn) fetchUsername()
+    }, [loggedIn])
+
   return (
     <div className='main bg-dark'>
         <div className="header">
