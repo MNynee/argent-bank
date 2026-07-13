@@ -1,26 +1,27 @@
 import { useSelector } from "react-redux";
 import { getUserData } from "../../api/api";
+import { getAuthState } from "../../store/selectors";
 import { useEffect, useState } from "react";
 import './user.css'
 
 const User = () => {
 
   const loggedIn = useSelector(getAuthState)
-  const [username, setUsername] = useState('')
+  const [userData, setUserData] = useState({})
 
   useEffect(() => {
-      async function fetchUsername() {
+      async function fetchUserData() {
         const data = await getUserData(loggedIn)
-        setUsername(data.body.userName)
+        setUserData(data.body)
       }
       
-      if(loggedIn) fetchUsername()
+      if(loggedIn) fetchUserData()
     }, [loggedIn])
 
   return (
     <div className='main bg-dark'>
         <div className="header">
-        <h1>Welcome back<br />Tony Jarvis!</h1>
+        <h1>Welcome back<br />{userData.firstName} {userData.lastName}</h1>
         <button className="edit-button">Edit Name</button>
       </div>
       <h2 className="sr-only">Accounts</h2>
