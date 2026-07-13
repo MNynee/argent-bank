@@ -12,6 +12,7 @@ const SignIn = () => {
 
     const username = e.target.username.value;
     const password = e.target.password.value;
+    const remember = e.target.rememberMe.checked;
 
     try {
       const userData = {
@@ -32,6 +33,8 @@ const SignIn = () => {
       }
 
       dispatch(logIn(data.body.token));
+      if (remember) localStorage.setItem('token', data.body.token)
+        
       navigate("/user");
     } catch (error) {
       console.error(error);

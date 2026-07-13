@@ -10,10 +10,9 @@ const Header = () => {
   const navigate = useNavigate();
   const loggedIn = useSelector(getAuthState)
 
-  console.log(loggedIn === null)
-
   const handleLogOut = () => {
     dispatch(logOut())
+    localStorage.removeItem('token')
     navigate('/sign-in')
   };
 
