@@ -1,15 +1,15 @@
 import { useDispatch, useSelector } from "react-redux";
 import { editUsername, getUserData } from "../../api/api";
-import { getAuthState } from "../../store/selectors";
-import { updateUserName } from "../../store/userSlice";
+import { getAuthState, getUserState } from "../../store/selectors";
+import { updateUser, updateUserName } from "../../store/userSlice";
 import { useEffect, useState } from "react";
 import './user.css'
 
 const User = () => {
   const dispatch = useDispatch()
   const loggedIn = useSelector(getAuthState)
+  const userData = useSelector(getUserState)
   const [isEditing, setIsEditing] = useState(false)
-  const [userData, setUserData] = useState({})
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -19,10 +19,6 @@ const User = () => {
     try {
       await editUsername(username, loggedIn)
       dispatch(updateUserName(username))
-      setUserData((prev) => ({
-        ...prev,
-        userName: username,
-      }))
       setIsEditing(false)
     } catch (error) {
       alert("On n'a pas pu modifier votre username.")
@@ -33,7 +29,7 @@ const User = () => {
   useEffect(() => {
     async function fetchUserData() {
       const data = await getUserData(loggedIn)
-      setUserData(data.body)
+      dispatch(updateUser(data.body))
     }
       
     if(loggedIn) fetchUserData()
@@ -48,15 +44,15 @@ const User = () => {
             <div className="form-inputs">
               <label htmlFor="username">
                 Username:
-                <input type="text" name="username" id="username" defaultValue={userData.userName} />
+                <input type="text" name="username" id="username" defaultValue={userData.user.userName} />
               </label>
               <label htmlFor="firstName">
                 Fisrt name:
-                <input type="text" name="firstName" id="firstName" value={userData.firstName} readOnly/>
+                <input type="text" name="firstName" id="firstName" value={userData.user.firstName} readOnly/>
               </label>
               <label htmlFor="lastName">
                 Last name:
-                <input type="text" name="lastName" id="lastName" value={userData.lastName} readOnly/>
+                <input type="text" name="lastName" id="lastName" value={userData.user.lastName} readOnly/>
               </label>
             </div>
             <div className="buttons">
@@ -67,7 +63,7 @@ const User = () => {
         </div>
         ) :
         (<div className="header">
-          <h1>Welcome back<br />{userData.firstName} {userData.lastName}</h1>
+          <h1>Welcome back<br />{userData?.user.firstName} {userData?.user.lastName}</h1>
           <button className="edit-button" onClick={() => setIsEditing(true)}>Edit Name</button>
         </div>)
       }
