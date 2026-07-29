@@ -2,32 +2,21 @@ import { NavLink, useNavigate } from "react-router-dom";
 import logo from "../../assets/argentBankLogo.webp";
 import { useDispatch, useSelector } from "react-redux";
 import { logOut } from "../../store/userSlice";
-import { getAuthState, getUsernameState } from "../../store/selectors";
-import { getUserData } from "../../api/api";
-import { useEffect, useState } from "react";
+import { getAuthState, getUserState } from "../../store/selectors";
+
 import "./header.css";
 
 const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const loggedIn = useSelector(getAuthState)
-  const userName = useSelector(getUsernameState)
-  const [username, setUsername] = useState('')
+  const userData = useSelector(getUserState)
 
   const handleLogOut = () => {
     dispatch(logOut())
     localStorage.removeItem('token')
     navigate('/')
   };
-
-  useEffect(() => {
-    async function fetchUsername() {
-      const data = await getUserData(loggedIn)
-      setUsername(data.body.userName)
-    }
-    
-    if(loggedIn) fetchUsername()
-  }, [loggedIn])
 
   return (
     <nav className="main-nav">
@@ -42,7 +31,7 @@ const Header = () => {
       <div>
         {loggedIn !== null ? (
           <NavLink to={'/user'} className="main-nav-item main-nav-link">
-            {userName || username}<i className="fa-solid fa-circle-user"></i>
+            {userData.user.userName ?? ''}<i className="fa-solid fa-circle-user"></i>
           </NavLink>
         ):(null)}
         <button className="main-nav-item main-nav-link" onClick={() => {

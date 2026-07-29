@@ -4,7 +4,11 @@ export const userSlice = createSlice({
     name: 'auth',
     initialState: {
         token: null,
-        userName: '',
+        user: {
+            firstName: '',
+            lastName: '',
+            userName: '',
+        }
     },
     reducers: {
         logIn: (currentState, action) => {
@@ -13,12 +17,12 @@ export const userSlice = createSlice({
         logOut: (currentState) => {
             currentState.token = null
         },
-        updateUserName: (currentState, action) => {
-            currentState.userName = action.payload 
-        }
+        updateUser: (currentState, action) => {
+            currentState.user = action.payload
+        },
     }
 })
 
-export const { logIn, logOut, updateUserName } = userSlice.actions
+export const { logIn, logOut, updateUser, updateUserName } = userSlice.actions
 
 export default userSlice.reducer
