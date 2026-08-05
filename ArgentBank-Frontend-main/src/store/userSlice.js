@@ -20,6 +20,9 @@ export const userSlice = createSlice({
         updateUser: (currentState, action) => {
             currentState.user = action.payload
         },
+        updateUserName: (currentState, action) => {
+            currentState.user.userName = action.payload
+        },
     }
 })
 
