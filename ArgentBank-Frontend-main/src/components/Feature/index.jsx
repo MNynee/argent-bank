@@ -1,3 +1,5 @@
+import './feature.css'
+
 const Feature = ({src, alt, title, description}) => {
   return (
     <div className="feature-item">
