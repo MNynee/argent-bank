@@ -177,6 +177,29 @@ paths:
           description: Unauthorized
         '500':
           description: Internal Server Error
+  /user/profile/transactions/{id}/note:
+    delete:
+      security: 
+        - Bearer: []
+      tags:
+        - User Module
+      summary: Delete a specific attribute from an item using a query string
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: string
+          description: The ID of the parent item
+        - name: note
+          in: query
+          required: true
+          type: string
+          description: The name of the attribute to delete
+      responses:
+        204:
+          description: Attribute deleted successfully
+        404:
+          description: Item or attribute not found
   /user/profile/transactions/categories:
     get: 
       security: 
