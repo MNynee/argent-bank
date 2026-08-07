@@ -183,7 +183,7 @@ paths:
         - Bearer: []
       tags:
         - User Module
-      summary: Delete a Transaction Note using a query string
+      summary: Delete a Transaction Note Based on its ID
       parameters:
         - name: id
           in: path
